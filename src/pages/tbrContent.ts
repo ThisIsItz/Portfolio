@@ -49,6 +49,9 @@ export interface TbrContent {
   availability: string
   screenshotsHeading: string
   screenshots: Screenshot[]
+  previousScreenshot: string
+  nextScreenshot: string
+  showScreenshot: string
   featuresTitle: string
   features: TbrFeature[]
   pricingTitle: string
@@ -81,22 +84,29 @@ export const TBR_CONTENT: Record<TbrLocale, TbrContent> = {
     playAriaLabel: 'Get TBR on Google Play (opens in a new tab)',
     availability: 'Free · No ads · Pro is a one-time purchase',
     screenshotsHeading: 'Screenshots',
+    previousScreenshot: 'Previous screenshot',
+    nextScreenshot: 'Next screenshot',
+    showScreenshot: 'Show screenshot',
     screenshots: [
       {
         src: '/tbr/library.jpg',
-        alt: 'My TBR screen listing saved books with search, filters and sorting'
+        alt: 'My TBR screen with book cards, search, filters and sorting'
+      },
+      {
+        src: '/tbr/recognize.jpg',
+        alt: 'Upload Cover screen recognizing a book from a photo, with the match ready to add'
       },
       {
         src: '/tbr/search.jpg',
-        alt: 'Search results for Sarah J. Maas with an Add button on each book'
+        alt: 'Search results for Patrick Rothfuss with an Add button on each book'
+      },
+      {
+        src: '/tbr/scan.jpg',
+        alt: 'Barcode scanner reading the ISBN on the back of a book'
       },
       {
         src: '/tbr/spin.jpg',
-        alt: 'Book Picker spinning through covers to pick a random book'
-      },
-      {
-        src: '/tbr/details.jpg',
-        alt: 'Book details screen with cover, description, genres and personal notes'
+        alt: 'Book Picker landing on a random book from the list'
       }
     ],
     featuresTitle: 'Everything your TBR needs',
@@ -209,22 +219,29 @@ export const TBR_CONTENT: Record<TbrLocale, TbrContent> = {
     playAriaLabel: 'Descarga TBR en Google Play (se abre en una pestaña nueva)',
     availability: 'Gratis · Sin anuncios · Pro es un pago único',
     screenshotsHeading: 'Capturas de pantalla',
+    previousScreenshot: 'Captura anterior',
+    nextScreenshot: 'Captura siguiente',
+    showScreenshot: 'Ver captura',
     screenshots: [
       {
         src: '/tbr/es/library.jpg',
-        alt: 'Pantalla Mi TBR con la lista de libros guardados, búsqueda, filtros y orden'
+        alt: 'Pantalla Mi TBR con tarjetas de libros, búsqueda, filtros y orden'
+      },
+      {
+        src: '/tbr/es/recognize.jpg',
+        alt: 'Pantalla Subir portada reconociendo un libro a partir de una foto, con el resultado listo para añadir'
       },
       {
         src: '/tbr/es/search.jpg',
-        alt: 'Resultados de búsqueda de Sarah J. Maas con un botón Añadir en cada libro'
+        alt: 'Resultados de búsqueda de Isabel Allende con un botón Añadir en cada libro'
+      },
+      {
+        src: '/tbr/es/scan.jpg',
+        alt: 'Escáner leyendo el código de barras ISBN de la contraportada de un libro'
       },
       {
         src: '/tbr/es/spin.jpg',
-        alt: 'Selector de libros girando entre portadas para elegir un libro al azar'
-      },
-      {
-        src: '/tbr/es/details.jpg',
-        alt: 'Ficha de un libro con portada, descripción, géneros y notas personales'
+        alt: 'Selector de libros eligiendo un libro al azar de la lista'
       }
     ],
     featuresTitle: 'Todo lo que tu TBR necesita',

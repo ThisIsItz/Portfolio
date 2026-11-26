@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from 'react'
-import { Check, Heart } from 'lucide-react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Check, ChevronLeft, ChevronRight, Heart } from 'lucide-react'
 import { FaGooglePlay } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import {
@@ -99,8 +99,104 @@ const LanguageSwitcher = ({ locale }: { locale: TbrLocale }) => (
   </nav>
 )
 
+const CAROUSEL_BUTTON_CLASS =
+  'rounded-full p-2 text-[var(--tbr-green)] transition-colors hover:bg-[var(--tbr-green-soft)] disabled:opacity-30 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-[var(--tbr-green)]'
+
+const ScreenshotCarousel = ({ content }: { content: TbrContent }) => {
+  const listRef = useRef<HTMLUListElement>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const { screenshots } = content
+  const lastIndex = screenshots.length - 1
+
+  const slides = () => Array.from(listRef.current?.children ?? []) as HTMLElement[]
+
+  const handleScroll = () => {
+    const list = listRef.current
+    if (!list) return
+    const center = list.scrollLeft + list.clientWidth / 2
+    const distances = slides().map((slide) => Math.abs(slide.offsetLeft + slide.clientWidth / 2 - center))
+    setActiveIndex(distances.indexOf(Math.min(...distances)))
+  }
+
+  const showSlide = (index: number) => {
+    const list = listRef.current
+    const slide = slides()[index]
+    if (!list || !slide) return
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    list.scrollTo({
+      left: slide.offsetLeft - (list.clientWidth - slide.clientWidth) / 2,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    })
+  }
+
+  return (
+    <>
+      <ul
+        ref={listRef}
+        onScroll={handleScroll}
+        style={{ '--tbr-screenshot-count': screenshots.length } as CSSProperties}
+        className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:gap-6 lg:mx-0 lg:grid lg:grid-cols-[repeat(var(--tbr-screenshot-count),minmax(0,1fr))] lg:overflow-visible lg:px-0 lg:pb-0"
+      >
+        {screenshots.map((screenshot) => (
+          <li
+            key={screenshot.src}
+            className="w-[62%] shrink-0 snap-center sm:w-[40%] md:w-[30%] lg:w-auto"
+          >
+            <img
+              src={screenshot.src}
+              alt={screenshot.alt}
+              loading="lazy"
+              decoding="async"
+              width={621}
+              height={1104}
+              className="h-auto w-full rounded-2xl border border-[var(--tbr-border)]"
+            />
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-4 flex items-center justify-center gap-2 lg:hidden">
+        <button
+          type="button"
+          onClick={() => showSlide(activeIndex - 1)}
+          disabled={activeIndex === 0}
+          aria-label={content.previousScreenshot}
+          className={CAROUSEL_BUTTON_CLASS}
+        >
+          <ChevronLeft className="size-5" aria-hidden="true" />
+        </button>
+        {screenshots.map((screenshot, index) => (
+          <button
+            key={screenshot.src}
+            type="button"
+            onClick={() => showSlide(index)}
+            aria-label={`${content.showScreenshot} ${index + 1}`}
+            aria-current={index === activeIndex ? 'true' : undefined}
+            className="flex size-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[var(--tbr-green)]"
+          >
+            <span
+              className={`block size-2 rounded-full transition-colors ${
+                index === activeIndex ? 'bg-[var(--tbr-green)]' : 'bg-[var(--tbr-muted)] opacity-40'
+              }`}
+            />
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => showSlide(activeIndex + 1)}
+          disabled={activeIndex === lastIndex}
+          aria-label={content.nextScreenshot}
+          className={CAROUSEL_BUTTON_CLASS}
+        >
+          <ChevronRight className="size-5" aria-hidden="true" />
+        </button>
+      </div>
+    </>
+  )
+}
+
 const SectionTitle = ({ children }: { children: ReactNode }) => (
-  <h2 className="tbr-display mb-12 text-center text-3xl font-bold text-[var(--tbr-green-deep)] md:text-4xl">
+  <h2 className="tbr-display mb-8 text-center md:mb-12 text-3xl font-bold text-[var(--tbr-green-deep)] md:text-4xl">
     {children}
   </h2>
 )
@@ -151,30 +247,16 @@ export const Tbr = ({ locale = 'en' }: { locale?: TbrLocale }) => {
           </div>
         </section>
 
-        <section aria-labelledby="screenshots-heading" className="px-4 pb-24">
+        <section aria-labelledby="screenshots-heading" className="px-4 pb-10 md:pb-16">
           <div className="mx-auto max-w-5xl">
             <h2 id="screenshots-heading" className="sr-only">
               {content.screenshotsHeading}
             </h2>
-            <ul className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
-              {content.screenshots.map((screenshot) => (
-                <li key={screenshot.src}>
-                  <img
-                    src={screenshot.src}
-                    alt={screenshot.alt}
-                    loading="lazy"
-                    decoding="async"
-                    width={621}
-                    height={1104}
-                    className="h-auto w-full rounded-2xl border border-[var(--tbr-border)]"
-                  />
-                </li>
-              ))}
-            </ul>
+            <ScreenshotCarousel content={content} />
           </div>
         </section>
 
-        <section id="features" className="px-4 py-20">
+        <section id="features" className="px-4 py-10 md:py-16">
           <div className="mx-auto max-w-5xl">
             <SectionTitle>{content.featuresTitle}</SectionTitle>
             <ul className="grid grid-cols-1 gap-5 text-left md:grid-cols-2">
@@ -201,7 +283,7 @@ export const Tbr = ({ locale = 'en' }: { locale?: TbrLocale }) => {
           </div>
         </section>
 
-        <section id="pricing" className="px-4 py-20">
+        <section id="pricing" className="px-4 py-10 md:py-16">
           <div className="mx-auto max-w-5xl">
             <SectionTitle>{content.pricingTitle}</SectionTitle>
             <div className="grid grid-cols-1 gap-6 text-left md:grid-cols-2">
@@ -262,7 +344,7 @@ export const Tbr = ({ locale = 'en' }: { locale?: TbrLocale }) => {
           </div>
         </section>
 
-        <section id="privacy" className="px-4 py-20">
+        <section id="privacy" className="px-4 py-10 md:py-16">
           <div className="mx-auto max-w-2xl space-y-6 text-center">
             <h2 className="tbr-display text-3xl font-bold text-[var(--tbr-green-deep)] md:text-4xl">
               {content.privacyTitle}
