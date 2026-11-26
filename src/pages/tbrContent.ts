@@ -1,6 +1,8 @@
 import {
   Ban,
+  BookDown,
   Camera,
+  DatabaseBackup,
   Dices,
   Palette,
   PencilLine,
@@ -118,6 +120,12 @@ export const TBR_CONTENT: Record<TbrLocale, TbrContent> = {
           "Can't find it? Enter the details yourself, with your own cover photo, genres and notes."
       },
       {
+        icon: BookDown,
+        title: 'Bring your Goodreads list',
+        description:
+          'Import your Want to Read shelf in a few taps and choose which books to bring in.'
+      },
+      {
         icon: SlidersHorizontal,
         title: 'Find the right book',
         description:
@@ -134,6 +142,12 @@ export const TBR_CONTENT: Record<TbrLocale, TbrContent> = {
         title: 'No ads, no account',
         description:
           'No ads interrupting you and no sign-up. Your books stay on your phone.'
+      },
+      {
+        icon: DatabaseBackup,
+        title: 'Keep a backup',
+        description:
+          'Save a copy of your list and restore it on a new phone, so you never lose a book.'
       }
     ],
     pricingTitle: 'Free, with an optional Pro',
@@ -145,6 +159,7 @@ export const TBR_CONTENT: Record<TbrLocale, TbrContent> = {
       'Search by title or author',
       'ISBN barcode scanning',
       'Manual add with your own cover',
+      'Import from Goodreads',
       'Filters, sorting and three views',
       'Notes, genres and store links',
       'Light and dark mode, English and Spanish',
@@ -233,6 +248,12 @@ export const TBR_CONTENT: Record<TbrLocale, TbrContent> = {
           '¿No lo encuentras? Escribe tú los datos, con tu propia foto de portada, géneros y notas.'
       },
       {
+        icon: BookDown,
+        title: 'Trae tu lista de Goodreads',
+        description:
+          'Importa tu estantería Want to Read en unos toques y elige qué libros quieres traer.'
+      },
+      {
         icon: SlidersHorizontal,
         title: 'Da con el libro perfecto',
         description:
@@ -249,6 +270,12 @@ export const TBR_CONTENT: Record<TbrLocale, TbrContent> = {
         title: 'Sin anuncios ni cuentas',
         description:
           'Sin anuncios que te interrumpan y sin registros. Tus libros se quedan en tu móvil.'
+      },
+      {
+        icon: DatabaseBackup,
+        title: 'Guarda una copia',
+        description:
+          'Guarda una copia de tu lista y recupérala en otro móvil, para no perder ningún libro.'
       }
     ],
     pricingTitle: 'Gratis, con un Pro opcional',
@@ -260,6 +287,7 @@ export const TBR_CONTENT: Record<TbrLocale, TbrContent> = {
       'Búsqueda por título o autor',
       'Escáner del código de barras (ISBN)',
       'Añadir a mano con tu propia portada',
+      'Importar desde Goodreads',
       'Filtros, orden y tres vistas',
       'Notas, géneros y enlaces a tiendas',
       'Modo claro y oscuro, en español e inglés',

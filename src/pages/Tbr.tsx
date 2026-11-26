@@ -16,6 +16,7 @@ export const PRIVACY_POLICY_URL =
 
 // Absolute so these links still work if this page is served on its own.
 const PORTFOLIO_URL = 'https://itziarurbieta.dev'
+const TBR_FAVICON = { href: '/tbr/icon.png', type: 'image/png' }
 const FRAUNCES_STYLESHEET =
   'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap'
 
@@ -26,6 +27,10 @@ const usePageMetadata = (locale: TbrLocale, content: TbrContent) => {
     const previousLang = root.lang
     document.title = content.pageTitle
     root.lang = locale
+
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
+    const previousFavicon = favicon && { href: favicon.href, type: favicon.type }
+    if (favicon) Object.assign(favicon, TBR_FAVICON)
 
     const alternateLinks = TBR_LOCALES.map((alternateLocale) => {
       const link = document.createElement('link')
@@ -39,6 +44,7 @@ const usePageMetadata = (locale: TbrLocale, content: TbrContent) => {
     return () => {
       document.title = previousTitle
       root.lang = previousLang
+      if (favicon && previousFavicon) Object.assign(favicon, previousFavicon)
       alternateLinks.forEach((link) => link.remove())
     }
   }, [locale, content.pageTitle])
