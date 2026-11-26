@@ -8,6 +8,7 @@ const renderNavbar = () =>
   render(
     <ThemeProvider>
       <Navbar />
+      <main>Page content</main>
     </ThemeProvider>
   )
 
@@ -36,5 +37,29 @@ describe('Navbar', () => {
       'aria-hidden',
       'false'
     )
+  })
+
+  it('makes the page behind the open mobile menu inert', async () => {
+    const user = userEvent.setup()
+    renderNavbar()
+    const main = screen.getByRole('main')
+
+    await user.click(screen.getByRole('button', { name: /open menu/i }))
+    expect(main).toHaveAttribute('inert')
+
+    await user.click(screen.getByRole('button', { name: /close menu/i }))
+    expect(main).not.toHaveAttribute('inert')
+  })
+
+  it('closes the mobile menu on Escape and returns focus to the menu button', async () => {
+    const user = userEvent.setup()
+    renderNavbar()
+
+    await user.click(screen.getByRole('button', { name: /open menu/i }))
+    await user.keyboard('{Escape}')
+
+    const menuButton = screen.getByRole('button', { name: /open menu/i })
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false')
+    expect(menuButton).toHaveFocus()
   })
 })

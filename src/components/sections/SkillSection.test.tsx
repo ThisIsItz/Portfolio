@@ -36,4 +36,13 @@ describe('SkillSection', () => {
     // frontend-only skill is no longer shown
     expect(screen.queryByText('React')).not.toBeInTheDocument()
   })
+
+  it('renders skills as list items instead of headings', () => {
+    render(<SkillSection />)
+
+    expect(
+      screen.getAllByRole('listitem').map((item) => item.textContent)
+    ).toContain('React')
+    expect(screen.queryByRole('heading', { name: 'React' })).toBeNull()
+  })
 })

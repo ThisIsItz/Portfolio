@@ -5,6 +5,7 @@ interface ContactFormFieldProps {
   value: string
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   type?: 'text' | 'email' | 'tel' | 'url'
+  autoComplete?: string
   placeholder?: string
   required?: boolean
   disabled?: boolean
@@ -17,6 +18,7 @@ export const ContactFormField = ({
   value,
   onChange,
   type = 'text',
+  autoComplete,
   placeholder,
   required = false,
   disabled = false
@@ -28,6 +30,7 @@ export const ContactFormField = ({
       </label>
       <input
         type={type}
+        autoComplete={autoComplete}
         id={id}
         name={name}
         value={value}

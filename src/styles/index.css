@@ -150,7 +150,7 @@
   }
 
   html {
-    @apply scroll-smooth;
+    @apply motion-safe:scroll-smooth;
   }
 
   body {
@@ -213,6 +213,18 @@
 
   @media (width >= 1400px) {
     max-width: 1400px;
+  }
+}
+
+/* Keep the fade but drop the slide for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 

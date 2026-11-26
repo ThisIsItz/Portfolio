@@ -139,6 +139,7 @@ export const ContactSection = () => {
                 id="name"
                 name="name"
                 label="Your Name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
@@ -152,6 +153,7 @@ export const ContactSection = () => {
                 name="email"
                 label="Your Email"
                 type="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })

@@ -77,18 +77,16 @@ export const SkillSection = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredSkills.map((skill, i) => (
-            <div
+            <li
               key={i}
-              className="bg-card p-4 rounded-lg shadow-xs card-hover"
+              className="bg-card p-4 rounded-lg shadow-xs card-hover font-grotesk font-semibold text-xl"
             >
-              <div>
-                <h3 className="font-semibold text-xl">{skill.name}</h3>
-              </div>
-            </div>
+              {skill.name}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

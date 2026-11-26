@@ -68,4 +68,17 @@ describe('ContactSection', () => {
       'public_test'
     )
   })
+
+  it('lets browsers autofill the name and email fields', () => {
+    renderContactSection()
+
+    expect(screen.getByLabelText('Your Name')).toHaveAttribute(
+      'autocomplete',
+      'name'
+    )
+    expect(screen.getByLabelText('Your Email')).toHaveAttribute(
+      'autocomplete',
+      'email'
+    )
+  })
 })

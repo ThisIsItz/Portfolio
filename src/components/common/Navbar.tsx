@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import { Menu, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ThemeToggle } from '@/components/common/ThemeToggle'
 
 interface NavItem {
@@ -34,6 +34,7 @@ const navItems: NavItem[] = [
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState<boolean>(false)
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,6 +51,30 @@ export const Navbar = () => {
 
     return () => {
       document.body.style.overflow = originalOverflow
+    }
+  }, [isMenuOpen])
+
+  useEffect(() => {
+    if (!isMenuOpen) {
+      return
+    }
+
+    // Keep keyboard and screen reader focus inside the open overlay
+    const backgroundElements = document.querySelectorAll('main, footer')
+    backgroundElements.forEach((element) => element.setAttribute('inert', ''))
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') {
+        return
+      }
+      setIsMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      backgroundElements.forEach((element) => element.removeAttribute('inert'))
     }
   }, [isMenuOpen])
 
@@ -86,6 +111,7 @@ export const Navbar = () => {
           <div className="md:hidden flex items-center gap-2">
             <ThemeToggle className="text-foreground" />
             <button
+              ref={menuButtonRef}
               onClick={() => setIsMenuOpen((prev) => !prev)}
               className="p-2 text-foreground z-50 focus-ring rounded-md"
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
