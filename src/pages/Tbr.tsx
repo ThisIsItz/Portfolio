@@ -16,8 +16,6 @@ export const PRIVACY_POLICY_URL =
 
 // Absolute so these links still work if this page is served on its own.
 const PORTFOLIO_URL = 'https://itziarurbieta.dev'
-const UNEED_URL = 'https://www.uneed.best/tool/tbr'
-const UNEED_BADGE_SRC = 'https://www.uneed.best/EMBED3.png'
 const TBR_FAVICON = { href: '/tbr/icon.png', type: 'image/png' }
 const FRAUNCES_STYLESHEET =
   'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap'
@@ -369,14 +367,6 @@ export const Tbr = ({ locale = 'en' }: { locale?: TbrLocale }) => {
       </main>
 
       <footer className="border-t border-[var(--tbr-border)] px-4 py-8 text-center">
-        <a
-          href={UNEED_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mx-auto mb-6 inline-block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--tbr-green)]"
-        >
-          <img src={UNEED_BADGE_SRC} alt="Launching Soon on Uneed" width={250} className="h-auto w-[250px]" loading="lazy" />
-        </a>
         <p className="text-sm text-[var(--tbr-muted)]">
           {content.madeWith}{' '}
           <Heart
