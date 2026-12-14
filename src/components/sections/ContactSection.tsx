@@ -104,7 +104,7 @@ export const ContactSection = () => {
               <ContactItem
                 icon={Globe}
                 label="Work Preference"
-                value="Remote-first"
+                value="Remote-first. EU & UK right to work."
               />
             </div>
 

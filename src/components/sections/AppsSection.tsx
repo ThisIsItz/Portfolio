@@ -1,5 +1,5 @@
 import { ArrowRight, Globe } from 'lucide-react'
-import { FaGooglePlay } from 'react-icons/fa'
+import { FaGithub, FaGooglePlay } from 'react-icons/fa'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import {
   ProjectCard,
@@ -13,7 +13,8 @@ interface AppProject {
   imageClassName?: string
   imageFramed?: boolean
   imageHoverScaleClassName?: string
-  playStoreUrl: string
+  playStoreUrl?: string
+  githubUrl?: string
   websiteUrl?: string
   badge?: string
   tags: string[]
@@ -50,15 +51,36 @@ const apps: AppProject[] = [
     imageHoverScaleClassName: 'group-hover:scale-105',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.itziar.fichapp',
     tags: ['React Native', 'TypeScript', 'Expo', 'Supabase']
+  },
+  {
+    name: 'Caption Studio',
+    description:
+      'A local tool that transcribes videos with an on-device AI model, highlights each word as it’s spoken and renders styled captions into the final video.',
+    image: 'apps/caption-studio.jpg',
+    githubUrl: 'https://github.com/ThisIsItz/caption-studio',
+    tags: ['React', 'TypeScript', 'Express', 'whisper.cpp', 'Remotion']
   }
 ]
 
 const appLinks = (app: AppProject): ProjectLink[] => [
-  {
-    href: app.playStoreUrl,
-    ariaLabel: `View ${app.name} on Google Play (opens in a new tab)`,
-    icon: <FaGooglePlay size={18} aria-hidden="true" />
-  },
+  ...(app.playStoreUrl
+    ? [
+        {
+          href: app.playStoreUrl,
+          ariaLabel: `View ${app.name} on Google Play (opens in a new tab)`,
+          icon: <FaGooglePlay size={18} aria-hidden="true" />
+        }
+      ]
+    : []),
+  ...(app.githubUrl
+    ? [
+        {
+          href: app.githubUrl,
+          ariaLabel: `View ${app.name} on GitHub (opens in a new tab)`,
+          icon: <FaGithub size={18} aria-hidden="true" />
+        }
+      ]
+    : []),
   ...(app.websiteUrl
     ? [
         {
@@ -77,7 +99,7 @@ export const AppsSection = () => {
         <SectionHeading prefix="Side" highlight="Projects" className="mb-4" />
 
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Personal apps I've designed, built, and published on my own, end to
+          Personal apps and tools I've designed and built on my own, end to
           end.
         </p>
 

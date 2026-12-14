@@ -35,7 +35,7 @@ export const HeroSection = () => {
             <span className="opacity-0 animate-fade-in-delay-2">Urbieta</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto opacity-0 animate-fade-in-delay-3">
-            Senior Frontend Engineer building React and TypeScript products
+            Product Engineer building React and TypeScript products
             for growing SaaS companies.
           </p>
 

@@ -15,7 +15,7 @@ const projects: Project[] = [
   {
     name: 'Shed Suite',
     description:
-      'Built admin dashboards, internal tools, complex tables, filters, and frontend/backend integrations for a business management platform whose customers have sold over 250,000 sheds worth $1.7B.',
+      'Built admin dashboards, internal tools, complex tables, filters, and frontend/backend integrations for a business management platform that has powered $2.2B+ in orders and 270,000+ deliveries.',
     image: 'projects/shedsuite.png',
     imageClassName: 'scale-125 group-hover:scale-135 object-center',
     url: 'https://shedsuite.com',
@@ -24,7 +24,7 @@ const projects: Project[] = [
   {
     name: 'Layer Z',
     description:
-      'Helped build the MVP from 0 to first release, creating dashboard interfaces and no-code overlay configuration tools that drove around 20% higher engagement in early deployments.',
+      'Shared ownership of the product with the founding engineer and designed the frontend architecture of a no-code editor for website overlays and guided journeys. Early deployments saw around 20% higher engagement.',
     image: 'projects/layerz.jpeg',
     url: 'https://layerz.com/',
     tags: ['Vue', 'TypeScript']
