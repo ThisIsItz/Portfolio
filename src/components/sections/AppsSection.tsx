@@ -30,7 +30,7 @@ const apps: AppProject[] = [
     imageHoverScaleClassName: 'group-hover:scale-105',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.itziar.tbr',
     websiteUrl: '/tbr',
-    badge: '500+ downloads',
+    badge: '1K+ downloads',
     tags: ['React Native', 'TypeScript', 'Expo', 'SQLite']
   },
   {

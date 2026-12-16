@@ -19,7 +19,7 @@ export const AboutSection = () => {
               tools. Most recently I worked as a product engineer at a
               startup, making product decisions with the CEO, designers and
               customers. Outside work, I design, build and
-              publish my own Android apps end to end, one of them with 500+
+              publish my own Android apps end to end, one of them with 1K+
               downloads.
             </p>
 
