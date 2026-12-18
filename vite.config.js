@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { injectHeadTags, outputFileForPath, PAGE_PATHS } from './src/seo/headTags'
+import { renderPageHtml, outputFileForPath, PAGE_PATHS } from './src/seo/headTags'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -17,7 +17,7 @@ const perRouteHtml = () => ({
     for (const pagePath of PAGE_PATHS) {
       const outputFile = path.join(dir, outputFileForPath(pagePath))
       fs.mkdirSync(path.dirname(outputFile), { recursive: true })
-      fs.writeFileSync(outputFile, injectHeadTags(template, pagePath))
+      fs.writeFileSync(outputFile, renderPageHtml(template, pagePath))
     }
   }
 })

@@ -38,6 +38,7 @@ interface Screenshot {
 
 export interface TbrContent {
   pageTitle: string
+  metaDescription: string
   languageName: string
   googlePlayUrl: string
   skipToContent: string
@@ -74,6 +75,8 @@ export interface TbrContent {
 export const TBR_CONTENT: Record<TbrLocale, TbrContent> = {
   en: {
     pageTitle: 'TBR: Your To-Be-Read List | Itziar Urbieta',
+    metaDescription:
+      'TBR is a free Android app to keep track of the books you want to read. Add them by searching, scanning the barcode or taking a photo of the cover, and let the Book Picker choose your next read.',
     languageName: 'English',
     googlePlayUrl: GOOGLE_PLAY_BASE_URL,
     skipToContent: 'Skip to content',
@@ -209,6 +212,8 @@ export const TBR_CONTENT: Record<TbrLocale, TbrContent> = {
   },
   es: {
     pageTitle: 'TBR: tu lista de libros pendientes | Itziar Urbieta',
+    metaDescription:
+      'TBR es una app gratuita para Android para apuntar los libros que quieres leer. Añádelos buscándolos, escaneando el código de barras o con una foto de la portada, y deja que el Book Picker elija tu próxima lectura.',
     languageName: 'Español',
     googlePlayUrl: `${GOOGLE_PLAY_BASE_URL}&hl=es`,
     skipToContent: 'Saltar al contenido',
