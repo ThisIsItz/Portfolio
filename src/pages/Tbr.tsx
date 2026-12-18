@@ -32,20 +32,10 @@ const usePageMetadata = (locale: TbrLocale, content: TbrContent) => {
     const previousFavicon = favicon && { href: favicon.href, type: favicon.type }
     if (favicon) Object.assign(favicon, TBR_FAVICON)
 
-    const alternateLinks = TBR_LOCALES.map((alternateLocale) => {
-      const link = document.createElement('link')
-      link.rel = 'alternate'
-      link.hreflang = alternateLocale
-      link.href = `${PORTFOLIO_URL}${TBR_PATH_BY_LOCALE[alternateLocale]}`
-      document.head.appendChild(link)
-      return link
-    })
-
     return () => {
       document.title = previousTitle
       root.lang = previousLang
       if (favicon && previousFavicon) Object.assign(favicon, previousFavicon)
-      alternateLinks.forEach((link) => link.remove())
     }
   }, [locale, content.pageTitle])
 

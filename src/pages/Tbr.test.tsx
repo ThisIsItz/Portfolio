@@ -70,13 +70,4 @@ describe('Tbr', () => {
       '/tbr'
     )
   })
-
-  it('declares both language versions for search engines', () => {
-    renderTbr()
-
-    const alternates = Array.from(
-      document.head.querySelectorAll('link[rel="alternate"]')
-    ).map((link) => link.getAttribute('hreflang'))
-    expect(alternates).toEqual(['en', 'es'])
-  })
 })

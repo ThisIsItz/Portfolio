@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/tbr",
+      "destination": "/tbr/index.html"
+    },
+    {
+      "source": "/tbr/es",
+      "destination": "/tbr/es/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
